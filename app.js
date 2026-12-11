@@ -1,31 +1,13 @@
 const products=[
-{id:1,cat:"apps",icon:"▣",name:{ar:"تطبيق إدارة المهام",en:"Task Manager App"},desc:{ar:"نموذج تجريبي لتطبيق إنتاجية. أضف منتجك الحقيقي لاحقاً.",en:"Demo productivity app listing. Add your real product later."},type:{ar:"تطبيق Android",en:"Android app"},price:{ar:"مجاني تجريبي",en:"Demo free"},tag:{ar:"مجاني",en:"FREE"}},
-{id:2,cat:"games",icon:"◈",name:{ar:"لعبة مغامرات",en:"Adventure Game"},desc:{ar:"واجهة عرض لعبة تجريبية. لا يوجد ملف تثبيت مرفق حالياً.",en:"Demo game listing. No installer is attached yet."},type:{ar:"لعبة Android",en:"Android game"},price:{ar:"قريباً",en:"Coming soon"},tag:{ar:"قريباً",en:"SOON"}},
-{id:3,cat:"templates",icon:"▤",name:{ar:"قالب شركة تقنية",en:"Tech Company Template"},desc:{ar:"قالب موقع متجاوب للشركات والخدمات التقنية.",en:"Responsive website template for technology businesses."},type:{ar:"قالب موقع",en:"Website template"},price:{ar:"قريباً",en:"Coming soon"},tag:{ar:"قريباً",en:"SOON"}},
-{id:4,cat:"software",icon:"⌘",name:{ar:"أداة تنظيم الملفات",en:"File Organizer"},desc:{ar:"صفحة منتج تجريبية لأداة برمجية.",en:"Demo product page for a software utility."},type:{ar:"برنامج",en:"Software"},price:{ar:"قريباً",en:"Coming soon"},tag:{ar:"قريباً",en:"SOON"}},
-{id:5,cat:"code",icon:"{ }",name:{ar:"مشروع لوحة تحكم",en:"Admin Dashboard Source"},desc:{ar:"مشروع كود تجريبي مع ملفات المصدر والتوثيق.",en:"Demo source-code project with documentation."},type:{ar:"كود مصدري",en:"Source code"},price:{ar:"قريباً",en:"Coming soon"},tag:{ar:"قريباً",en:"SOON"}},
-{id:6,cat:"digital",icon:"◇",name:{ar:"حزمة أيقونات رقمية",en:"Digital Icon Pack"},desc:{ar:"عنصر رقمي تجريبي للعرض داخل السوق.",en:"Demo digital asset listing for the marketplace."},type:{ar:"منتج رقمي",en:"Digital product"},price:{ar:"قريباً",en:"Coming soon"},tag:{ar:"قريباً",en:"SOON"}}
-];
-const copy={
-ar:{install:"تثبيت التطبيق",eyebrow:"سوقك الرقمي في مكان واحد",headline:'اكتشف تطبيقك<br><em>التالي.</em>',intro:"تطبيقات وألعاب وقوالب مواقع وأدوات رقمية، في منصة واحدة.",explore:"اكتشف المنتجات",search:"ابحث عن تطبيق أو لعبة أو قالب...",browse:"تصفّح المتجر",categories:"الأقسام",all:"الكل",apps:"التطبيقات",games:"الألعاب",templates:"قوالب المواقع",software:"البرامج",code:"الأكواد",digital:"منتجات رقمية",handpicked:"مختارة لك",featured:"منتجات مميزة",empty:"لا توجد نتائج. جرّب كلمة بحث أخرى.",sellerEyebrow:"للمبدعين والمطورين",sellerTitle:"حوّل منتجاتك الرقمية إلى فرصة بيع.",sellerText:"سجّل كبائع، وقدّم منتجاتك للمراجعة قبل عرضها في السوق.",sellerCta:"انضم كبائع",footer:"منصة رقمية مستقلة للتطبيقات والألعاب والمنتجات الرقمية.",demo:"هذا عرض تجريبي فقط. لا يتوفر ملف تنزيل أو دفع حقيقي لهذا المنتج بعد.",free:"مجاني تجريبي",soon:"قريباً"},
-en:{install:"Install app",eyebrow:"Your digital world in one place",headline:'Discover your<br><em>next app.</em>',intro:"Apps, games, website templates and digital tools in one marketplace.",explore:"Explore products",search:"Search apps, games or templates...",browse:"Explore the store",categories:"Categories",all:"All",apps:"Apps",games:"Games",templates:"Website templates",software:"Software",code:"Source code",digital:"Digital goods",handpicked:"HANDPICKED FOR YOU",featured:"Featured products",empty:"No results. Try another search.",sellerEyebrow:"FOR CREATORS & DEVELOPERS",sellerTitle:"Turn your digital work into an opportunity.",sellerText:"Apply as a seller and submit products for review before publishing.",sellerCta:"Become a seller",footer:"An independent marketplace for apps, games and digital products.",demo:"Demo listing only. No download file or real payment is available for this product yet.",free:"Demo free",soon:"Coming soon"}
-};
-let lang="ar",category="all",query="";
-const $=s=>document.querySelector(s);
-function render(){
- const list=products.filter(p=>(category==="all"||p.cat===category)&&[p.name[lang],p.desc[lang],p.type[lang]].join(" ").toLowerCase().includes(query.toLowerCase()));
- $("#productGrid").innerHTML=list.map(p=>`<article class="product-card" data-id="${p.id}" tabindex="0"><div class="product-art"><span class="pill">${p.tag[lang]}</span><span class="art-icon">${p.icon}</span></div><div class="product-info"><span class="product-type">${p.type[lang]}</span><h3>${p.name[lang]}</h3><p>${p.desc[lang]}</p><div class="product-bottom"><span class="price">${p.price[lang]}</span><span class="rating">HSM ✦</span></div></div></article>`).join("");
- $("#emptyState").hidden=list.length>0;$("#resultCount").textContent=list.length;
- document.querySelectorAll(".product-card").forEach(card=>{card.addEventListener("click",()=>openProduct(+card.dataset.id));card.addEventListener("keydown",e=>{if(e.key==="Enter")openProduct(+card.dataset.id)})});
-}
-function openProduct(id){const p=products.find(x=>x.id===id);$("#dialogContent").innerHTML=`<div class="dialog-content"><div class="dialog-art">${p.icon}</div><span class="product-type">${p.type[lang]}</span><h2>${p.name[lang]}</h2><p>${p.desc[lang]}</p><div class="dialog-note">${copy[lang].demo}</div></div>`;$("#productDialog").showModal()}
-function setLang(next){lang=next;document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(copy[lang][key])el.innerHTML=copy[lang][key]});document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>el.placeholder=copy[lang][el.dataset.i18nPlaceholder]);$("#langBtn").textContent=lang==="ar"?"EN":"عربي";render()}
-$("#searchInput").addEventListener("input",e=>{query=e.target.value;render()});
-$("#categoryGrid").addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(!b)return;category=b.dataset.category;document.querySelectorAll(".category").forEach(x=>x.classList.toggle("active",x===b));render()});
-$("#langBtn").addEventListener("click",()=>setLang(lang==="ar"?"en":"ar"));
-$("#closeDialog").addEventListener("click",()=>$("#productDialog").close());
-$("#productDialog").addEventListener("click",e=>{if(e.target.id==="productDialog")$("#productDialog").close()});
-$("#year").textContent=new Date().getFullYear();render();
-let deferredPrompt;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;$("#installBtn").hidden=false});
-$("#installBtn").addEventListener("click",async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$("#installBtn").hidden=true});
-if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+{name:'قالب بوت متجر تيليجرام',cat:'قوالب',price:'30,000 SDG',desc:'منتجات وطلبات ولوحة إدارة ودفع بنكك.'},
+{name:'قالب بوت متجر واتساب',cat:'قوالب',price:'30,000 SDG',desc:'كتالوج وطلبات وردود تلقائية.'},
+{name:'موقع متجر رقمي',cat:'مواقع',price:'60,000 SDG',desc:'واجهة سريعة للهاتف والكمبيوتر.'},
+{name:'HSM TRACKER',cat:'تطبيقات',price:'تواصل للسعر',desc:'منصة حماية وبلاغات هواتف.'},
+{name:'بوت أفلام سودانية',cat:'بوتات',price:'تواصل للسعر',desc:'كتالوج ودفع ولوحة إدارة.'},
+{name:'SudPay',cat:'تطبيقات',price:'نسخة تجريبية',desc:'محفظة رقمية تجريبية.'}];
+const cats=['الكل',...new Set(products.map(p=>p.cat))];let active='الكل';
+const nav=document.getElementById('cats');nav.innerHTML=cats.map(c=>`<button data-c="${c}">${c}</button>`).join('');
+nav.onclick=e=>{if(e.target.dataset.c){active=e.target.dataset.c;render()}};
+document.getElementById('q').oninput=render;
+function render(){const q=document.getElementById('q').value.trim();const list=products.filter(p=>(active==='الكل'||p.cat===active)&&(!q||p.name.includes(q)));document.getElementById('grid').innerHTML=list.map(p=>`<article class="card"><h3>${p.name}</h3><p>${p.desc}</p><p class="price">${p.price}</p><a class="buy" target="_blank" href="https://t.me/HSM_TECHNOLOGY?text=${encodeURIComponent('طلب منتج من HSM DIGITAL MARKETPLACE\nالمنتج: '+p.name+'\nالسعر: '+p.price+'\nالاسم:\nرقم التواصل:')}">اطلب الآن</a></article>`).join('')||'<p>لا توجد نتائج.</p>'}
+render();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
