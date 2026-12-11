@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "HSM Digital Marketplace",
+  "short_name": "HSM Market",
+  "description": "Apps, games, templates and digital products.",
+  "lang": "ar",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07100c",
+  "theme_color": "#07110d",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
