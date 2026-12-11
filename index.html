@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07110d">
+  <meta name="description" content="HSM Digital Marketplace - تطبيقات وألعاب وقوالب وبرامج ومنتجات رقمية.">
+  <title>HSM Digital Marketplace</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="HSM Home"><span class="brand-mark">H</span><span>HSM <b>DIGITAL</b></span></a>
+    <div class="top-actions">
+      <button id="langBtn" class="icon-btn" aria-label="Change language">EN</button>
+      <button id="installBtn" class="install-btn" hidden data-i18n="install">تثبيت التطبيق</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow" data-i18n="eyebrow">سوقك الرقمي في مكان واحد</span>
+        <h1 data-i18n="headline">اكتشف تطبيقك<br><em>التالي.</em></h1>
+        <p data-i18n="intro">تطبيقات وألعاب وقوالب مواقع وأدوات رقمية، في منصة واحدة.</p>
+        <a class="hero-link" href="#discover" data-i18n="explore">اكتشف المنتجات <span>←</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orb orb-one"></div><div class="orb orb-two"></div>
+        <div class="floating-card"><span class="app-symbol">✦</span><div><b>HSM STORE</b><small>Digital discovery</small></div><span class="online-dot"></span></div>
+        <div class="hero-caption">APPS · GAMES · DIGITAL</div>
+      </div>
+    </section>
+
+    <section class="search-wrap" id="discover">
+      <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="ابحث عن تطبيق أو لعبة أو قالب..." data-i18n-placeholder="search"></label>
+    </section>
+
+    <section class="section">
+      <div class="section-heading"><div><span class="eyebrow" data-i18n="browse">تصفّح المتجر</span><h2 data-i18n="categories">الأقسام</h2></div></div>
+      <div class="category-grid" id="categoryGrid">
+        <button class="category active" data-category="all"><span>✧</span><b data-i18n="all">الكل</b></button>
+        <button class="category" data-category="apps"><span>▦</span><b data-i18n="apps">التطبيقات</b></button>
+        <button class="category" data-category="games"><span>◈</span><b data-i18n="games">الألعاب</b></button>
+        <button class="category" data-category="templates"><span>▤</span><b data-i18n="templates">قوالب المواقع</b></button>
+        <button class="category" data-category="software"><span>⌘</span><b data-i18n="software">البرامج</b></button>
+        <button class="category" data-category="code"><span>{ }</span><b data-i18n="code">الأكواد</b></button>
+        <button class="category" data-category="digital"><span>◇</span><b data-i18n="digital">منتجات رقمية</b></button>
+      </div>
+    </section>
+
+    <section class="section products-section">
+      <div class="section-heading">
+        <div><span class="eyebrow" data-i18n="handpicked">مختارة لك</span><h2 data-i18n="featured">منتجات مميزة</h2></div>
+        <span class="result-count" id="resultCount"></span>
+      </div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState" hidden data-i18n="empty">لا توجد نتائج. جرّب كلمة بحث أخرى.</div>
+    </section>
+
+    <section class="seller-banner">
+      <div><span class="eyebrow" data-i18n="sellerEyebrow">للمبدعين والمطورين</span><h2 data-i18n="sellerTitle">حوّل منتجاتك الرقمية إلى فرصة بيع.</h2><p data-i18n="sellerText">سجّل كبائع، وقدّم منتجاتك للمراجعة قبل عرضها في السوق.</p></div>
+      <a href="mailto:sellers@hsm.example?subject=HSM%20Seller%20Application" class="seller-link" data-i18n="sellerCta">انضم كبائع <span>↗</span></a>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">H</span><span>HSM <b>DIGITAL</b></span></a><p data-i18n="footer">منصة رقمية مستقلة للتطبيقات والألعاب والمنتجات الرقمية.</p><small>© <span id="year"></span> HSM DIGITAL MARKETPLACE</small></footer>
+
+  <dialog id="productDialog" class="product-dialog"><button class="close-dialog" id="closeDialog" aria-label="Close">×</button><div id="dialogContent"></div></dialog>
+  <script src="app.js" defer></script>
+</body>
+</html>
