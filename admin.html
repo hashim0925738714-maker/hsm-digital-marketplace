@@ -1,8 +1,114 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>إدارة البائعين HSM</title><style>body{background:#0a0a0a;color:#fff;font-family:Tahoma}main{max-width:900px;margin:auto;padding:20px}.card{background:#151515;border:1px solid #c9a227;border-radius:16px;padding:16px;margin:12px 0}button{padding:10px 16px;border:0;border-radius:10px;margin:4px}.ok{background:#0f7a4a;color:#fff}.no{background:#b91c1c;color:#fff}a{color:#f5c518}</style></head><body><main><h1>🛡️ لوحة إدارة البائعين</h1><p id="msg">سجل دخولك بحساب الإدارة أولًا.</p><div id="list"></div><p><a href="account.html">تسجيل الدخول</a> | <a href="./">المتجر</a></p></main><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script>var firebaseConfig = {
-  apiKey: "AIzaSyA_a7MI0RFAYe35K_nSBqsodPptd3lHNQ8",
-  authDomain: "hsm-tracker-7e2c8.firebaseapp.com",
-  projectId: "hsm-tracker-7e2c8",
-  storageBucket: "hsm-tracker-7e2c8.firebasestorage.app",
-  messagingSenderId: "611519591043",
-  appId: "1:611519591043:web:64d3a8f974372e1c6ee1b6"
-};firebase.initializeApp(firebaseConfig);const db=firebase.firestore(),auth=firebase.auth();auth.onAuthStateChanged(async u=>{if(!u)return;document.getElementById('msg').textContent='مسجل دخول: '+u.email;try{const snap=await db.collection('marketplaceSellerApplications').orderBy('createdAt','desc').get();document.getElementById('list').innerHTML=snap.docs.map(d=>{const x=d.data();return `<div class="card"><h3>${x.product}</h3><p>البائع: ${x.name}<br>التواصل: ${x.phone}<br>البريد: ${x.email}<br>التصنيف: ${x.category}<br>السعر: ${x.price}<br>${x.description}<br>الحالة: ${x.status}</p><button class="ok" onclick="setStatus('${d.id}','approved')">قبول</button><button class="no" onclick="setStatus('${d.id}','rejected')">رفض</button></div>`}).join('')||'لا توجد طلبات'}catch(e){document.getElementById('msg').textContent=e.message}});async function setStatus(id,status){await db.collection('marketplaceSellerApplications').doc(id).update({status});location.reload()}</script></body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إدارة البائعين HSM</title>
+<style>
+body{background:#0a0a0a;color:#fff;font-family:Tahoma,sans-serif;margin:0}
+main{max-width:900px;margin:auto;padding:20px}
+.card{background:#151515;border:1px solid #c9a227;border-radius:16px;padding:16px;margin:12px 0;overflow-wrap:anywhere}
+button{padding:10px 16px;border:0;border-radius:10px;margin:4px;cursor:pointer}
+.ok{background:#0f7a4a;color:#fff}.no{background:#b91c1c;color:#fff}
+a{color:#f5c518}
+</style>
+</head>
+<body>
+<main>
+<h1>🛡️ لوحة إدارة البائعين</h1>
+<p id="msg">سجل دخولك بحساب الإدارة أولًا.</p>
+<div id="list"></div>
+<p><a href="account.html">تسجيل الدخول</a> | <a href="./">المتجر</a></p>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+// Replace this whole object with the NEW marketplace Firebase project's web config.
+// Never put the HSM TRACKER project config here.
+var firebaseConfig = {apiKey:"AIzaSyDBaC4E9bjwrxHmnBifr96uy1WBP0mlDYQ",authDomain:"hsm-digital-marketplace.firebaseapp.com",projectId:"hsm-digital-marketplace",storageBucket:"hsm-digital-marketplace.firebasestorage.app",messagingSenderId:"753412554392",appId:"1:753412554392:web:5b0978955d53f2b8901aed"};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+const auth = firebase.auth();
+const msg = document.getElementById('msg');
+const list = document.getElementById('list');
+
+function addLine(parent, label, value) {
+  const p = document.createElement('p');
+  const b = document.createElement('b');
+  b.textContent = label + ': ';
+  p.appendChild(b);
+  p.appendChild(document.createTextNode(value == null ? '' : String(value)));
+  parent.appendChild(p);
+}
+
+async function setStatus(id, status, user) {
+  await db.collection('marketplaceSellerApplications').doc(id).update({
+    status: status,
+    reviewedAt: firebase.firestore.FieldValue.serverTimestamp(),
+    reviewedBy: user.email
+  });
+  location.reload();
+}
+
+auth.onAuthStateChanged(async function(user) {
+  list.replaceChildren();
+  if (!user) {
+    msg.textContent = 'سجل دخولك بحساب الإدارة أولًا.';
+    return;
+  }
+
+  msg.textContent = 'مسجل دخول: ' + user.email;
+  try {
+    const snap = await db.collection('marketplaceSellerApplications')
+      .orderBy('createdAt', 'desc')
+      .get();
+
+    if (snap.empty) {
+      msg.textContent = 'لا توجد طلبات بائعين.';
+      return;
+    }
+
+    snap.docs.forEach(function(doc) {
+      const x = doc.data();
+      const card = document.createElement('div');
+      card.className = 'card';
+
+      const title = document.createElement('h3');
+      title.textContent = x.product || 'منتج بدون اسم';
+      card.appendChild(title);
+
+      addLine(card, 'البائع', x.name);
+      addLine(card, 'التواصل', x.phone);
+      addLine(card, 'البريد', x.email);
+      addLine(card, 'التصنيف', x.category);
+      addLine(card, 'السعر', x.price);
+      addLine(card, 'الوصف', x.description);
+      addLine(card, 'الحالة', x.status);
+
+      const approve = document.createElement('button');
+      approve.className = 'ok';
+      approve.textContent = 'قبول';
+      approve.addEventListener('click', function() {
+        setStatus(doc.id, 'approved', user).catch(function(e) { msg.textContent = e.message; });
+      });
+
+      const reject = document.createElement('button');
+      reject.className = 'no';
+      reject.textContent = 'رفض';
+      reject.addEventListener('click', function() {
+        setStatus(doc.id, 'rejected', user).catch(function(e) { msg.textContent = e.message; });
+      });
+
+      card.appendChild(approve);
+      card.appendChild(reject);
+      list.appendChild(card);
+    });
+  } catch (e) {
+    msg.textContent = e.message;
+  }
+});
+</script>
+</body>
+</html>
